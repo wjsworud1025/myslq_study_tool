@@ -1,0 +1,10 @@
+# Preserve binary assets byte-for-byte on Windows and other platforms.
+*.pdf binary
+*.png binary
+*.ico binary
+*.bmp binary
+*.jpg binary
+*.jpeg binary
+
+# Keep upstream vendor files unchanged, including their original line endings.
+shared/vendor/* -text
