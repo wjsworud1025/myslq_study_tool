@@ -1,0 +1,29 @@
+node_modules/
+dist/
+release/
+.local/
+*.log
+artifacts/
+tmp/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.dmp
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# User-provided validation data stays local.
+fixtures/*
+!fixtures/README.md
+
+# Keep one distributable manual; exclude duplicate/rendered artifacts.
+/Astara_DB_Studio_사용설명서.pdf
+output/*
+!output/pdf/
+output/pdf/*
+!output/pdf/Astara_DB_Studio_사용설명서.pdf

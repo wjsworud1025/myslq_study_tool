@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
+import {join,relative} from 'node:path';
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url), asar=require('@electron/asar');
+const packagePath='release/installer/win-unpacked/resources/app.asar';
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+function walk(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(dir,e.name)):[join(dir,e.name)]);}
+const files=['dist','electron','server','shared'].flatMap(walk);
+for(const file of files) assert.equal(hash(asar.extractFile(packagePath,file)),hash(readFileSync(file)),file);
+const packaged=asar.listPackage(packagePath);
+assert.ok(!packaged.some(p=>/^[/\\](fixtures|artifacts|\.local)[/\\]/.test(p)));
+const version=JSON.parse(readFileSync('package.json','utf8')).version;
+assert.equal(JSON.parse(asar.extractFile(packagePath,'package.json').toString()).version,version);
+const manual='output/pdf/Astara_DB_Studio_사용설명서.pdf';
+const manualHash=hash(readFileSync(manual));
+assert.equal(manualHash,hash(readFileSync('release/installer/win-unpacked/resources/Astara_User_Manual.pdf')),'bundled manual');
+assert.equal(manualHash,hash(readFileSync('Astara_DB_Studio_사용설명서.pdf')),'root manual copy');
+const codexSource='node_modules/@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc';
+const codexFiles=walk(codexSource);
+for(const file of codexFiles)assert.equal(hash(readFileSync(file)),hash(readFileSync(join('release/installer/win-unpacked/resources/codex',relative(codexSource,file)))));
+const installer=`release/installer/Astara-DB-Studio-Setup-${version}-x64.exe`;
+const report={at:new Date().toISOString(),version,sourceFilesCompared:files.length,files:files.map(file=>({file,sha256:hash(readFileSync(file))})),manual:{file:manual,sha256:manualHash},codexFilesCompared:codexFiles.length,installer:{file:installer,sha256:hash(readFileSync(installer)),bytes:readFileSync(installer).length},privateWorkspaceExcluded:true};
+writeFileSync(`artifacts/package-${version}.json`,JSON.stringify(report,null,2));
+console.log(`PASS: ${files.length} packaged source files and ${codexFiles.length} Codex runtime files match; fixtures and private workspace excluded`);

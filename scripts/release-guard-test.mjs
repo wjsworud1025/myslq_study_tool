@@ -1,0 +1,13 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {build,scripts}=JSON.parse(readFileSync('package.json','utf8'));
+const personal=require('../build/personal.cjs');
+assert.equal(build.forceCodeSigning,true);
+assert.equal(personal.forceCodeSigning,false);
+assert.equal(personal.win.signAndEditExecutable,true);
+assert.equal(personal.win.signExecutable,false);
+assert.equal(personal.nsis.allowElevation,false);
+assert.match(scripts['package:signed'],/release-windows/);
+console.log('PASS: personal and signed releases are separate; no application launched');

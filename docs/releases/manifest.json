@@ -1,0 +1,122 @@
+{
+  "note": "Historical local package verification records; not public release dates.",
+  "packages": [
+    {
+      "version": "0.2.0",
+      "verifiedAt": "2026-09-15T01:55:28.639Z",
+      "installer": {
+        "name": "Astara-DB-Studio-Setup-0.2.0-x64.exe",
+        "sha256": "09afc434032eac46cc7f0d294d9b40e15674843f3c06e12fd4d3daa2922e8d3b",
+        "bytes": 99185810
+      }
+    },
+    {
+      "version": "0.2.1",
+      "verifiedAt": "2026-09-15T02:33:05.180Z",
+      "installer": {
+        "name": "Astara-DB-Studio-Setup-0.2.1-x64.exe",
+        "sha256": "52f35dfa594cd9a532e49b538d5bd834d084f63fda083027b450d4b72732c916",
+        "bytes": 99186436
+      }
+    },
+    {
+      "version": "0.3.0",
+      "verifiedAt": "2026-09-15T02:54:26.963Z",
+      "installer": {
+        "name": "Astara-DB-Studio-Setup-0.3.0-x64.exe",
+        "sha256": "0c2ffb4e50348fcffe9f58d01edbaa4da5430367b41250c47499a747e6034f3f",
+        "bytes": 99189644
+      }
+    },
+    {
+      "version": "0.3.1",
+      "verifiedAt": "2026-09-15T03:33:03.969Z",
+      "installer": {
+        "name": "Astara-DB-Studio-Setup-0.3.1-x64.exe",
+        "sha256": "d62024d92f9d81a1ce403f1a67d80ad9f5dff5d15e5146cffa9536c08fbaca1e",
+        "bytes": 100063150
+      }
+    },
+    {
+      "version": "0.3.2",
+      "verifiedAt": "2026-09-15T04:07:22.700Z",
+      "installer": {
+        "name": "Astara-DB-Studio-Setup-0.3.2-x64.exe",
+        "sha256": "89e3fd64c7115d90bcc4d30c9ed747d62d03faca2cc408c4cad92f214e930efe",
+        "bytes": 100083959
+      }
+    },
+    {
+      "version": "0.3.3",
+      "verifiedAt": "2026-09-15T05:34:44.318Z",
+      "installer": {
+        "name": "Astara-DB-Studio-Setup-0.3.3-x64.exe",
+        "sha256": "72bb0f9877784fb4cb333a115a6c42f7841f98e532f62145d970a8c1277d7f8b",
+        "bytes": 100111641
+      }
+    },
+    {
+      "version": "0.4.0",
+      "verifiedAt": "2026-09-15T06:33:19.620Z",
+      "installer": {
+        "name": "Astara-DB-Studio-Setup-0.4.0-x64.exe",
+        "sha256": "232a869643ea2516eafd64cada42306c2b12dec610b5399cdd256a9272521fea",
+        "bytes": 100338626
+      }
+    },
+    {
+      "version": "0.5.0",
+      "verifiedAt": "2026-09-15T07:09:47.497Z",
+      "installer": {
+        "name": "Astara-DB-Studio-Setup-0.5.0-x64.exe",
+        "sha256": "1b752c7d630c2bfa01b43c24da3c7f664b829e9cfb597231511187c06c9a1d13",
+        "bytes": 191129689
+      }
+    },
+    {
+      "version": "0.5.1",
+      "verifiedAt": "2026-09-15T08:17:12.377Z",
+      "installer": {
+        "name": "Astara-DB-Studio-Setup-0.5.1-x64.exe",
+        "sha256": "e29306ea8088a09fe2edc45384a0b29d16599911f84d7bc0113a31ffa947f039",
+        "bytes": 191453213
+      }
+    },
+    {
+      "version": "0.5.2",
+      "verifiedAt": "2026-09-15T09:12:52.291Z",
+      "installer": {
+        "name": "Astara-DB-Studio-Setup-0.5.2-x64.exe",
+        "sha256": "6f2254f69af52f9c4436dd5696b31f999c42d96016c44ce29543641187dd5c17",
+        "bytes": 191455733
+      }
+    },
+    {
+      "version": "0.5.3",
+      "verifiedAt": "2026-09-15T09:45:43.821Z",
+      "installer": {
+        "name": "Astara-DB-Studio-Setup-0.5.3-x64.exe",
+        "sha256": "2c66b3156f6539be9c93ca0198014539ba080ddb38c53aaf4713df60cd6172a8",
+        "bytes": 191457961
+      }
+    },
+    {
+      "version": "0.5.4",
+      "verifiedAt": "2026-09-16T02:16:11.501Z",
+      "installer": {
+        "name": "Astara-DB-Studio-Setup-0.5.4-x64.exe",
+        "sha256": "5b3769191f529843bb170ee554b71b269b4c0275f423509ffdd0c8b851cbbb6f",
+        "bytes": 191465587
+      }
+    },
+    {
+      "version": "0.5.5",
+      "verifiedAt": "2026-09-16T02:32:33.792Z",
+      "installer": {
+        "name": "Astara-DB-Studio-Setup-0.5.5-x64.exe",
+        "sha256": "cbff665ca1ef41bba652f0008130ed015c8461b486abc612d21a6b179c9f9650",
+        "bytes": 191471224
+      }
+    }
+  ]
+}

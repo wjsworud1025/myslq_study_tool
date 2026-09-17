@@ -1,0 +1,22 @@
+{
+  "forceCodeSigning": false,
+  "directories": { "output": "release/installer" },
+  "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.ico", "signAndEditExecutable": true, "signExecutable": false },
+  "nsis": {
+    "include": "build/installer.nsh",
+    "oneClick": false,
+    "perMachine": false,
+    "allowElevation": false,
+    "allowToChangeInstallationDirectory": true,
+    "packElevateHelper": false,
+    "installerIcon": "build/icon.ico",
+    "uninstallerIcon": "build/icon.ico",
+    "installerSidebar": "build/installerSidebar.bmp",
+    "uninstallerSidebar": "build/installerSidebar.bmp",
+    "installerLanguages": ["ko_KR", "en_US"],
+    "language": "1042",
+    "runAfterFinish": false,
+    "createDesktopShortcut": true,
+    "artifactName": "Astara-DB-Studio-Setup-${version}-${arch}.exe"
+  }
+}

@@ -1,0 +1,83 @@
+export type Cell = string | null | { binary: string };
+export type Session = {
+  id: string;
+  profileId: string;
+  name: string;
+  tag: string;
+  threadId: number;
+  version: string;
+  database: string;
+  sqlMode: string;
+  autocommit: boolean;
+  inTransaction: boolean;
+  stateKnown: boolean;
+  connected: boolean;
+  busy: string | false;
+  tls: boolean;
+};
+export type Column = {
+  name: string;
+  type: string | number;
+  table?: string;
+  database?: string;
+  originalName?: string;
+  nullable?: boolean;
+  default?: Cell;
+  key?: string;
+  comment?: string;
+  extra?: string;
+};
+export type Result = {
+  id: number;
+  statementIndex: number;
+  sql: string;
+  columns: Column[];
+  rows: Cell[][];
+  received?: number;
+  storedRows?: number;
+  complete: boolean;
+  affectedRows?: number;
+  warningStatus?: number;
+  firstResultMs?: number;
+  receiveMs?: number;
+};
+export type Job = {
+  bytes?: number;
+  id: string;
+  sessionId: string;
+  status: string;
+  sql: string;
+  results: Result[];
+  statements: { sql: string; status: string; error?: DbError }[];
+  elapsedMs?: number;
+  warnings: string[];
+  error?: DbError;
+  session: Session;
+};
+export type DbError = { code?: string; message: string; explanation?: string };
+export type Tab = {
+  pinned?: boolean;
+  savedSQL?: string;
+  handle?: string;
+  path?: string;
+  id: string;
+  name: string;
+  sql: string;
+  kind: "sql" | "table" | "erd";
+  table?: string;
+  database?: string;
+  sessionId?: string;
+};
+export type Metadata = {
+  columns: Column[];
+  keys: {
+    name: string;
+    column: string;
+    referencedTable?: string;
+    referencedColumn?: string;
+  }[];
+  indexes: Record<string, Cell>[];
+  ddl: string;
+  fetchedAt: string;
+  cached: boolean;
+};

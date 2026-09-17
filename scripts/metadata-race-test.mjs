@@ -1,0 +1,51 @@
+import { chromium } from 'playwright';
+import { startServer } from '../server/app.mjs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+const out='artifacts/release-fixes-0.5.2';
+mkdirSync(out,{recursive:true});
+const server=await startServer({directory:'.local/metadata-race-'+Date.now()});
+const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true});
+let release;
+const gate=new Promise(r=>release=r);
+let observed;
+const pending=new Promise(r=>observed=r);
+const errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+try {
+ await page.goto(server.url);
+ await page.getByRole('button',{name:'연결 관리',exact:false}).first().click();
+ const dialog=page.getByRole('dialog');
+ await dialog.getByLabel('Port',{exact:true}).fill('3308');
+ await dialog.getByLabel('기본 DB',{exact:true}).fill('astara_validation');
+ await dialog.getByRole('button',{name:'연결',exact:true}).click();
+ await dialog.waitFor({state:'hidden'});
+ await page.route('**/api/meta/**',async route=>{
+   const u=new URL(route.request().url());
+   if(u.searchParams.get('table')==='고객'){
+     const response=await route.fetch(); observed(); await gate; await route.fulfill({response});
+   } else await route.continue();
+ });
+ await page.locator('.object-list button').filter({has:page.getByText('고객',{exact:true})}).dblclick();
+ await pending;
+ await page.locator('.object-list button').filter({has:page.getByText('사원',{exact:true})}).dblclick();
+ await page.getByRole('button',{name:'DDL',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('.code-preview')?.textContent.includes('CREATE TABLE `사원`'));
+ release();
+ await page.waitForResponse(r=>new URL(r.url()).searchParams.get('table')==='고객');
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ const caption=await page.locator('.structure-caption').innerText();
+ const ddl=await page.locator('.code-preview').innerText();
+ assert.match(caption,/astara_validation\.사원/);
+ assert.match(ddl,/CREATE TABLE `사원`/);
+ const downloading=page.waitForEvent('download');
+ await page.getByRole('button',{name:'DDL 파일 저장',exact:true}).click();
+ const download=await downloading;
+ const downloadedText=readFileSync(await download.path(),'utf8');
+ assert.equal(download.suggestedFilename(),'사원.sql');
+ assert.match(downloadedText,/CREATE TABLE `사원`/);
+ await page.screenshot({path:out+'/metadata-race.png'});
+ writeFileSync(out+'/metadata-race.json',JSON.stringify({regressionPassed:true,caption,ddlFirstLine:ddl.split('\n')[0],downloadFilename:download.suggestedFilename(),downloadContainsEmployeeDDL:true,errors,method:'Real validation DB metadata; held first customer metadata response until employee DDL rendered; no DB mutations.'},null,2));
+ console.log('PASS: employee remains active and exported DDL belongs to employee');
+} finally {release();await browser.close();server.close();}
