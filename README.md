@@ -1,4 +1,15 @@
-# Astara DB Studio
+# 2-3 Astara DB Studio
+
+MySQL 수업 중 SQL 명령어의 뜻을 자주 찾아보던 경험에서 시작한 Windows용 SQL 편집기입니다. ChatGPT·Codex와 함께 기능을 구현하고, 수업에서 직접 사용하며 불편과 오류를 기록했습니다. 편집기에서 SQL을 선택하면 한국어 도움말을 읽고, 연결한 MySQL에서 쿼리 결과를 확인할 수 있습니다. [화면과 사용법을 담은 설명서](output/pdf/Astara_DB_Studio_사용설명서.pdf)
+
+## 선택한 한 행만 바뀌었는지 어떻게 확인했나
+
+0.5.2 검수에서는 특정 SQL 모드에서 셀을 편집할 때 다른 행이 바뀔 수 있는 문제를 다뤘습니다. 값이 SQL로 전달되는 방식을 수정한 뒤, 기본 모드와 `NO_BACKSLASH_ESCAPES`에서 따옴표·역슬래시가 포함된 값을 넣어 선택한 행만 바뀌는지 확인했습니다. [수정과 재검수 기록](docs/RELEASE_FIXES_0.5.2.md)
+
+후속 0.5.3에서는 단위·통합·실제 MySQL 검사 99개가 통과했습니다. 각 실행 환경과 확인 범위는 [0.5.3 검수 보고서](docs/RELEASE_REVIEW_0.5.3.md)에 기록했습니다.
+
+<details>
+<summary>버전별 변경 기록 · 0.2.0~0.5.5</summary>
 
 [전체 패치·버전 이력](CHANGELOG.md) · [Git·릴리즈 관리](docs/GIT_RELEASE_GUIDE.md) · [사용 설명서 PDF](output/pdf/Astara_DB_Studio_사용설명서.pdf)
 
@@ -29,6 +40,8 @@ Git 최초 등록은 현재 0.5.5 소스의 스냅샷입니다. 이전 버전의
 개인용 설치 파일과 서명 배포 경로를 분리했습니다. [최종 검수 보고서](docs/FINAL_REVIEW.md)와 [Windows 실행 정책 안내](docs/WINDOWS_BLOCKING.md)를 확인하세요.
 
 최신 편의성 패치: [환경 복원·암호화 자동 연결·탭 관리 안내](docs/CONVENIENCE_PATCH.md). 아래 초기 검수 빌드의 비밀번호 메모리 전용 설명은 자동 연결 저장을 선택하지 않은 경우에 해당합니다.
+
+</details>
 
 실제 MySQL에 연결하는 Windows 데스크톱 SQL IDE입니다. 한국어 로컬 도움말, 실행 세션과 트랜잭션 표시, 가상화 결과 그리드, 안전한 셀 편집, CSV 가져오기·내보내기, 읽기 중심 ERD를 제공합니다.
 
@@ -126,3 +139,7 @@ npm run package
 통합 검수는 제공된 스키마와 CSV를 바탕으로 전용 DB를 초기화합니다. UI 테스트는 설치된 Chrome을 사용하며, 네이티브 검수는 Electron 실행이 가능한 일반 Windows 환경이 필요합니다. TLS 성공 테스트는 `.local/tls/server-cert.pem` 검수 인증서를 사용합니다. 인증서가 없으면 별도로 준비하거나 해당 전용 TLS 환경을 먼저 구성해야 합니다.
 
 관련 결과는 `artifacts/fixtures.json`, `integration-results.json`, `ui-results.json`, `ui-workflows.json`, `desktop-results.json`, `performance.json`에 기록됩니다.
+
+---
+
+[← 2-2 SQL 문제 풀이](https://github.com/wjsworud1025/programmers_test) · [전체 학습 경로](https://github.com/wjsworud1025/wjsworud1025#학습-경로) · [다음 → 2-4 현답의 DB 설계](https://github.com/wjsworud1025/Hyundap)
